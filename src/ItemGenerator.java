@@ -45,6 +45,31 @@ public class ItemGenerator
         valueDist = vD;
     }
 
+    public int[] generateRand(int num, boolean weight) //make private later, call from public generate with logic
+    {
+        int[] vals = new int[num];
+        Random rand = new Random();
+        int r, offset;
+
+        if(weight) //generate weights vs values, might change later
+        {
+            r = weightMax - weightMin;
+            offset = weightMin;
+        }
+        else
+        {
+            r = valueMax - valueMin;
+            offset = valueMin;
+        }
+
+        for(int i = 0; i < num; i++)
+        {
+            vals[i] = rand.nextInt(r) + offset;
+        }
+
+        return vals;
+    }
+
     public String toString()
     {
         String s = "";
