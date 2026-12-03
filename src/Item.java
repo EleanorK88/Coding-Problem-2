@@ -1,4 +1,4 @@
-public class Item
+public class Item implements Comparable<Item>
 {
     private int weight, value;
     private double ratio;
@@ -26,6 +26,12 @@ public class Item
         }
 
         return list;
+    }
+
+    @Override
+    public int compareTo(Item other)
+    {
+        return Double.compare(this.ratio, other.ratio);
     }
 
     public String toString()

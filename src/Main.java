@@ -12,5 +12,20 @@ void main()
     System.out.println(test2);
     System.out.println(test3);*/
 
+    /*int[] w = new int[15];
+    int[] v = new int[15];
+    ItemGenerator gener = new ItemGenerator();
+    w = gener.generateRand(15, true);
+    v = gener.generateRand(15, false);
+    Item[] input = Item.makeItems(w, v);
+    Knapsack test = new Knapsack(150);
+    System.out.println(test);
+    test.greedySolve(input);
+    System.out.println(test);
+    for(int i = 0; i < test.sortedItems.length; i++)
+    {
+        System.out.print(test.sortedItems[i] + " ");
+    }
+    System.out.println(test.getTaken()); */
 
 }
