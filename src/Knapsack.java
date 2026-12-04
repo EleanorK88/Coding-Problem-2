@@ -7,24 +7,51 @@ public class Knapsack
     private int capacity, usedCap, takenVal;
     private boolean filled;
     private LinkedList<Item> takenItems;
-    public Item[] sortedItems;
+    private int[][] memoList;
+    private Item[] items;
 
-    public Knapsack(int wMax)
+    public Knapsack(int wMax, Item[] input)
     {
         capacity = wMax;
         filled = false;
         takenItems = new LinkedList<>();
+        items = input;
     }
 
-    public void solve(Item[] items)
+    public void solve()
     {
-
+        memoList = new int[items.length + 1][capacity + 1];
+        for(int i = 0; i <= items.length; i++)
+        {
+            for(int j = 0; j <= capacity; j++)
+                fillCell(i, j);
+        }
+        filled = true;
+        System.out.println("Value: " + memoList[items.length][capacity]);
     }
 
-    public void greedySolve(Item[] items)
+    private void fillCell(int index, int capacity)
+    {
+        if(index == 0 || capacity == 0)
+        {
+            memoList[index][capacity] = 0;
+        }
+        else
+        {
+            if(items[index - 1].getWeight() <= capacity)
+            {
+                memoList[index][capacity] =
+                        Math.max(items[index - 1].getValue() + memoList[index-1][capacity-items[index - 1].getWeight()],
+                                memoList[index-1][capacity]);
+            }
+            else
+                memoList[index][capacity] = memoList[index - 1][capacity];
+        }
+    }
+
+    public void greedySolve()
     {
         Arrays.sort(items, Collections.reverseOrder()); //presort list by value/weight ratio
-        sortedItems = items;
 
         for(int i = 0; i < items.length; i++)
         {
