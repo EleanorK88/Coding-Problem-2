@@ -36,7 +36,7 @@ public class Item implements Comparable<Item>
 
     public String toString()
     {
-        String s = "Item with " + weight + " weight and " + value + " value.";
+        String s = "Item with " + weight + " weight and " + value + " value";
         return s;
     }
 }

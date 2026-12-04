@@ -27,7 +27,8 @@ public class Knapsack
                 fillCell(i, j);
         }
         filled = true;
-        System.out.println("Value: " + memoList[items.length][capacity]);
+        //System.out.println("Value: " + memoList[items.length][capacity]);
+        findTaken(items.length, capacity);
     }
 
     private void fillCell(int index, int capacity)
@@ -39,13 +40,29 @@ public class Knapsack
         else
         {
             if(items[index - 1].getWeight() <= capacity)
-            {
+            { //NOTE: memolist is 1 indexed, items is 0 indexed, yes this sucks.
                 memoList[index][capacity] =
                         Math.max(items[index - 1].getValue() + memoList[index-1][capacity-items[index - 1].getWeight()],
                                 memoList[index-1][capacity]);
             }
             else
                 memoList[index][capacity] = memoList[index - 1][capacity];
+        }
+    }
+
+    private void findTaken(int i, int cap)
+    {
+        if(i == 0 || cap == 0)
+            return;
+
+        if(memoList[i][cap] == memoList[i-1][cap])
+            findTaken(i-1, cap);
+        else
+        {
+            takenItems.add(items[i-1]);
+            takenVal += items[i-1].getValue(); //technically not needed, using to verify reconstruction
+            usedCap += items[i-1].getWeight();
+            findTaken(i-1, cap - items[i-1].getWeight());
         }
     }
 
@@ -60,7 +77,7 @@ public class Knapsack
                 takenItems.add(items[i]);
                 usedCap += items[i].getWeight();
                 takenVal += items[i].getValue();
-                System.out.println("took " + items[i]);
+                //System.out.println("took " + items[i]);
             }
         }
         filled = true;
