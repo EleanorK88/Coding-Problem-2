@@ -138,14 +138,14 @@ public class ItemGenerator
         int r = valueMax - valueMin;
         int offset = valueMin;
 
-        if(corralation >= 0)
+        if(corralation >= 0) //separate cases for positive and negative correlations
         {
             for(int i = 0; i < num; i++)
             {
                 double j = rand.nextDouble();
-                if(j < (1-corralation))
-                    vals[i] = rand.nextInt(r) + offset; //full range
-                else
+                if(j < (1-corralation)) //chance of generating randomly, based on correlation
+                    vals[i] = rand.nextInt(r) + offset;
+                else //generate within a range of the existing value
                 {
                     int min = Math.max(valueMin, weights[i] - (int)((double)r * (1 - corralation)));
                     int max = Math.min(valueMax, weights[i] + (int)((double)r * (1 - corralation)));
@@ -155,15 +155,15 @@ public class ItemGenerator
                 }
             }
         }
-        else
+        else //negative correlation case
         {
             for(int i = 0; i < num; i++)
             {
                 double j = rand.nextDouble();
-                if(j < (1+corralation))
-                    vals[i] = rand.nextInt(r) + offset; //full range
+                if(j < (1+corralation)) //chance of generating in full range based off correlation
+                    vals[i] = rand.nextInt(r) + offset;
                 else
-                {
+                { //generate within range of the opposite of the existing value
                     int min = Math.max(valueMin, ((r + offset) - weights[i]) - (int)((double)r * (1 + corralation)));
                     int max = Math.min(valueMax, ((r + offset) - weights[i]) + (int)((double)r * (1 + corralation)));
                     if(max == min)

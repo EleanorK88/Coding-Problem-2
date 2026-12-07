@@ -54,9 +54,9 @@ void main()
     for(int i = 0; i < 200; i++)
         System.out.print(b[i] + " ");*/
 
-    ItemGenerator gener = new ItemGenerator(1, 50, 1, 50, -0.7, ItemGenerator.distribution.NORMAL);
+    /*ItemGenerator gener = new ItemGenerator(1, 50, 1, 50, -0.7, ItemGenerator.distribution.NORMAL);
     int[] w = gener.generateRand(100, true);
     int[] v = gener.generateCorrelation(100, w);
     for(int i = 0; i < 100; i++)
-        System.out.print("(" + w[i] + "," + v[i] + ") ");
+        System.out.print("(" + w[i] + "," + v[i] + ") ");*/
 }
