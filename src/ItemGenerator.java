@@ -1,6 +1,3 @@
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
 import java.util.Random;
 import java.math.*;
 
@@ -12,7 +9,7 @@ public class ItemGenerator
     distribution weightDist;
     distribution valueDist;
 
-    //no args
+    //no args constructor, arbitrary defaults
     public ItemGenerator()
     {
         weightMin = 1;
@@ -24,7 +21,7 @@ public class ItemGenerator
         valueDist = distribution.RAND;
     }
 
-    //corralation and one distribution
+    //constructor specifying corralation and one distribution
     public ItemGenerator(int wMin, int wMax, int vMin, int vMax, double corr, distribution d)
     {
         weightMin = wMin; //needs input validation min < max
@@ -36,7 +33,7 @@ public class ItemGenerator
         valueDist = d;
     }
 
-    //both distributions
+    //constructor specifying both distributions
     public ItemGenerator(int wMin, int wMax, int vMin, int vMax, distribution wD, distribution vD)
     {
         weightMin = wMin; //needs input validation min < max
@@ -48,90 +45,88 @@ public class ItemGenerator
         valueDist = vD;
     }
 
-    public int[] generateRand(int num, boolean weight) //make private later, call from public generate with logic
+    //generate a list of items based of the object parameters, one argument: number of items to generate
+    public Item[] generateItems(int num)
+    {
+        Item[] items;
+
+        int[] w; //generate weights based on distribution
+        if(weightDist == distribution.RAND)
+            w = generateRand(num, weightMax-weightMin, weightMin);
+        else if(weightDist == distribution.NORMAL)
+            w = generateNorm(num, weightMax-weightMin, weightMin);
+        else
+            w = generateFlat(num, weightMax-weightMin, weightMin);
+        int v[];
+
+        if(Math.abs(corralation) < 0.001) //with no correlation - generate values from distribution
+        {
+            if(valueDist == distribution.RAND)
+                v = generateRand(num, valueMax-valueMin, valueMin);
+            else if(valueDist == distribution.NORMAL)
+                v = generateNorm(num, valueMax-valueMin, valueMin);
+            else
+                v = generateFlat(num, valueMax-valueMin, valueMin);
+        }
+        else //use correlation if it is specified
+        {
+            v = generateCorrelation(num, w);
+        }
+        items = Item.makeItems(w, v);
+
+        return items;
+    }
+
+    //helpr method - generate items completely randomly
+    private int[] generateRand(int num, int r, int offset) //make private later, call from public generate with logic
     {
         int[] vals = new int[num];
-        Random rand = new Random(); //consider consolodating some code once public call is implemented
-        int r, offset;
-
-        if(weight) //generate weights vs values, might change later
-        {
-            r = weightMax - weightMin;
-            offset = weightMin;
-        }
-        else
-        {
-            r = valueMax - valueMin;
-            offset = valueMin;
-        }
+        Random rand = new Random();
 
         for(int i = 0; i < num; i++)
-        {
             vals[i] = rand.nextInt(r) + offset;
-        }
 
         return vals;
     }
 
-    public int[] generateNorm(int num, boolean weight)
+    //helper method - generate items with normal distribution
+    private int[] generateNorm(int num, int r, int offset)
     {
         int[] vals = new int[num];
         Random rand = new Random();
-        int r, offset;
-
-        if(weight) //generate weights vs values, might change later
-        {
-            r = weightMax - weightMin;
-            offset = weightMin;
-        }
-        else
-        {
-            r = valueMax - valueMin;
-            offset = valueMin;
-        }
 
         int std = r/6;
         int mean = r/2;
+
+        //Note: weighted very heavily since values can always be within 1 STD
         for(int i = 0; i < num; i++)
         {
             int j = rand.nextInt(100);
-            if(j < 68)
-                vals[i] = rand.nextInt(std * 2) + (mean - std); //within 1 std
-            else if(j <95)
-                vals[i] = rand.nextInt(std * 4) + (mean - 2*std); //within 2
-            else
-                vals[i] = rand.nextInt(r) + offset; //full range
+            if(j < 68) //68% chance to be within 1 STD
+                vals[i] = rand.nextInt(std * 2) + (mean - std);
+            else if(j <95) //95% chance to be within 2 STD
+                vals[i] = rand.nextInt(std * 4) + (mean - 2*std);
+            else //5% chance to be anywhere in range
+                vals[i] = rand.nextInt(r) + offset;
         }
 
         return vals;
     }
 
-    public int[]generateFlat(int num, boolean weight)
+    //helper method - generate items weighted towards bottom of range
+    private int[]generateFlat(int num, int r, int offset)
     {
         int[] vals = new int[num];
         Random rand = new Random();
-        int r, offset;
 
-        if(weight) //generate weights vs values, might change later
-        {
-            r = weightMax - weightMin;
-            offset = weightMin;
-        }
-        else
-        {
-            r = valueMax - valueMin;
-            offset = valueMin;
-        }
-
-        for(int i = 0; i < num; i++)
-        {
+        for(int i = 0; i < num; i++) //multiply by a random double, use offsets to not go below minimum
             vals[i] = (int)(((rand.nextInt(r - 1) + offset) * rand.nextDouble()) + 1);
-        }
 
         return vals;
     }
 
-    public int[]generateCorrelation(int num, int[] weights)
+    //helper method = generate values based of weights and correlations
+    private int[]generateCorrelation(int num, int[] weights)
     {
         int[] vals = new int[num];
         Random rand = new Random();
@@ -143,7 +138,7 @@ public class ItemGenerator
             for(int i = 0; i < num; i++)
             {
                 double j = rand.nextDouble();
-                if(j < (1-corralation)) //chance of generating randomly, based on correlation
+                if(j < (1-corralation)) //chance of generating completely randomly, based on correlation
                     vals[i] = rand.nextInt(r) + offset;
                 else //generate within a range of the existing value
                 {

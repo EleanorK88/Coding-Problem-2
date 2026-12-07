@@ -3,11 +3,15 @@ public class Item implements Comparable<Item>
     private int weight, value;
     private double ratio;
 
+    //constructor method
     public Item(int w, int v)
     {
         weight = w;
         value = v;
-        ratio = (double)v/(double)w;
+        if(w == 0) //handle divide by 0
+            ratio = (double)v/((double)w + .001);
+        else
+            ratio = (double)v/(double)w;
     }
 
     public int getWeight(){return weight;}
@@ -16,6 +20,7 @@ public class Item implements Comparable<Item>
 
     public double getRatio(){return ratio;}
 
+    //combine lists of weights and values into a list of items for Knapsack
     public static Item[] makeItems(int[] weights, int[] vals)
     {
         Item[] list = new Item[Math.min(weights.length, vals.length)];
@@ -28,6 +33,7 @@ public class Item implements Comparable<Item>
         return list;
     }
 
+    //needed so Items can be sorted for greedySolve
     @Override
     public int compareTo(Item other)
     {
