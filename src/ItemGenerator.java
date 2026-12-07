@@ -131,6 +131,51 @@ public class ItemGenerator
         return vals;
     }
 
+    public int[]generateCorrelation(int num, int[] weights)
+    {
+        int[] vals = new int[num];
+        Random rand = new Random();
+        int r = valueMax - valueMin;
+        int offset = valueMin;
+
+        if(corralation >= 0)
+        {
+            for(int i = 0; i < num; i++)
+            {
+                double j = rand.nextDouble();
+                if(j < (1-corralation))
+                    vals[i] = rand.nextInt(r) + offset; //full range
+                else
+                {
+                    int min = Math.max(valueMin, weights[i] - (int)((double)r * (1 - corralation)));
+                    int max = Math.min(valueMax, weights[i] + (int)((double)r * (1 - corralation)));
+                    if(max == min)
+                        max += 1;
+                    vals[i] = rand.nextInt(max - min) + min;
+                }
+            }
+        }
+        else
+        {
+            for(int i = 0; i < num; i++)
+            {
+                double j = rand.nextDouble();
+                if(j < (1+corralation))
+                    vals[i] = rand.nextInt(r) + offset; //full range
+                else
+                {
+                    int min = Math.max(valueMin, ((r + offset) - weights[i]) - (int)((double)r * (1 + corralation)));
+                    int max = Math.min(valueMax, ((r + offset) - weights[i]) + (int)((double)r * (1 + corralation)));
+                    if(max == min)
+                        max += 1;
+                    vals[i] = rand.nextInt(max - min) + min;
+                }
+            }
+        }
+
+        return vals;
+    }
+
     public String toString()
     {
         String s = "";
