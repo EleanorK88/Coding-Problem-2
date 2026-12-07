@@ -46,8 +46,8 @@ void main()
     int[] a;
     int[] b;
     ItemGenerator gener = new ItemGenerator();
-    a = gener.generateNorm(200, true);
-    b = gener.generateNorm(200, false);
+    a = gener.generateFlat(200, true);
+    b = gener.generateFlat(200, false);
     for(int i = 0; i < 200; i++)
         System.out.print(a[i] + " ");
     System.out.println();

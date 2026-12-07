@@ -8,7 +8,7 @@ public class ItemGenerator
 {
     public int weightMin, weightMax, valueMin, valueMax;
     public double corralation;
-    public enum distribution{NORMAL, FLAT, LIN, RLIN, RAND}
+    public enum distribution{NORMAL, FLAT, RAND}
     distribution weightDist;
     distribution valueDist;
 
@@ -90,8 +90,8 @@ public class ItemGenerator
             offset = valueMin;
         }
 
-        int std = r/6; System.out.println("STD: " + std);
-        int mean = r/2; System.out.println("Mean: " + mean);
+        int std = r/6;
+        int mean = r/2;
         for(int i = 0; i < num; i++)
         {
             int j = rand.nextInt(100);
@@ -101,6 +101,31 @@ public class ItemGenerator
                 vals[i] = rand.nextInt(std * 4) + (mean - 2*std); //within 2
             else
                 vals[i] = rand.nextInt(r) + offset; //full range
+        }
+
+        return vals;
+    }
+
+    public int[]generateFlat(int num, boolean weight)
+    {
+        int[] vals = new int[num];
+        Random rand = new Random();
+        int r, offset;
+
+        if(weight) //generate weights vs values, might change later
+        {
+            r = weightMax - weightMin;
+            offset = weightMin;
+        }
+        else
+        {
+            r = valueMax - valueMin;
+            offset = valueMin;
+        }
+
+        for(int i = 0; i < num; i++)
+        {
+            vals[i] = (int)(((rand.nextInt(r - 1) + offset) * rand.nextDouble()) + 1);
         }
 
         return vals;
