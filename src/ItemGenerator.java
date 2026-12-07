@@ -1,3 +1,6 @@
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 import java.util.Random;
 import java.math.*;
 
@@ -48,7 +51,7 @@ public class ItemGenerator
     public int[] generateRand(int num, boolean weight) //make private later, call from public generate with logic
     {
         int[] vals = new int[num];
-        Random rand = new Random();
+        Random rand = new Random(); //consider consolodating some code once public call is implemented
         int r, offset;
 
         if(weight) //generate weights vs values, might change later
@@ -65,6 +68,39 @@ public class ItemGenerator
         for(int i = 0; i < num; i++)
         {
             vals[i] = rand.nextInt(r) + offset;
+        }
+
+        return vals;
+    }
+
+    public int[] generateNorm(int num, boolean weight)
+    {
+        int[] vals = new int[num];
+        Random rand = new Random();
+        int r, offset;
+
+        if(weight) //generate weights vs values, might change later
+        {
+            r = weightMax - weightMin;
+            offset = weightMin;
+        }
+        else
+        {
+            r = valueMax - valueMin;
+            offset = valueMin;
+        }
+
+        int std = r/6; System.out.println("STD: " + std);
+        int mean = r/2; System.out.println("Mean: " + mean);
+        for(int i = 0; i < num; i++)
+        {
+            int j = rand.nextInt(100);
+            if(j < 68)
+                vals[i] = rand.nextInt(std * 2) + (mean - std); //within 1 std
+            else if(j <95)
+                vals[i] = rand.nextInt(std * 4) + (mean - 2*std); //within 2
+            else
+                vals[i] = rand.nextInt(r) + offset; //full range
         }
 
         return vals;

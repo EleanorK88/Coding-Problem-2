@@ -28,7 +28,7 @@ void main()
     }
     System.out.println(test.getTaken()); */
 
-    int[] w;
+    /*int[] w;
     int[] v;
     ItemGenerator gener = new ItemGenerator();
     w = gener.generateRand(15, true);
@@ -41,6 +41,16 @@ void main()
     Knapsack test2 = new Knapsack(150, input);
     test2.greedySolve();
     System.out.println(test2);
-    System.out.println(test2.getTaken());
+    System.out.println(test2.getTaken());*/
 
+    int[] a;
+    int[] b;
+    ItemGenerator gener = new ItemGenerator();
+    a = gener.generateNorm(200, true);
+    b = gener.generateNorm(200, false);
+    for(int i = 0; i < 200; i++)
+        System.out.print(a[i] + " ");
+    System.out.println();
+    for(int i = 0; i < 200; i++)
+        System.out.print(b[i] + " ");
 }
