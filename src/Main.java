@@ -1,5 +1,4 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+//run wide spanning tests, arbitrarily chosen cases I though would be interesting
 public static void simpleTests()
 {
     //test fully random (I.E. control)
@@ -68,6 +67,7 @@ public static void simpleTests()
     System.out.println();
 }
 
+//run multiples tests on varied correlations, standardizing everything else
 public static void correlationTests()
 {
     //no correlation (I.E. control)
@@ -149,6 +149,7 @@ public static void correlationTests()
     System.out.println();
 }
 
+//run tests on all distribution combinations, standardizing everything else
 public static void distributionTests()
 {
     //both random (I. E., control)
@@ -251,22 +252,182 @@ public static void distributionTests()
     System.out.println();
 }
 
+//run multiples tests on varied weight/value ranges, standardizing everything else
 public static void rangeTests()
 {
+    //equal ranges (I.E. control)
+    ItemGenerator r1 = new ItemGenerator(1, 50, 1, 50, 0, ItemGenerator.distribution.RAND);
+    Item[] itemsR1 = r1.generateItems(20);
+    Knapsack memoR1 = new Knapsack(150, itemsR1);
+    Knapsack greedyR1 = new Knapsack(150, itemsR1);
+    memoR1.solve();
+    greedyR1.greedySolve();
+    System.out.println("Equal ranges, Memoization: " + memoR1);
+    System.out.println("Equal ranges, Greedy: " + greedyR1);
+    System.out.println();
 
+    //more varied weight
+    ItemGenerator r2 = new ItemGenerator(1, 100, 1, 50, 0, ItemGenerator.distribution.RAND);
+    Item[] itemsR2 = r2.generateItems(20);
+    Knapsack memoR2 = new Knapsack(150, itemsR2);
+    Knapsack greedyR2 = new Knapsack(150, itemsR2);
+    memoR2.solve();
+    greedyR2.greedySolve();
+    System.out.println("More varied weight, Memoization: " + memoR2);
+    System.out.println("More varied weight, Greedy: " + greedyR2);
+    System.out.println();
+
+    //more varied value
+    ItemGenerator r3 = new ItemGenerator(1, 50, 1, 100, 0, ItemGenerator.distribution.RAND);
+    Item[] itemsR3 = r3.generateItems(20);
+    Knapsack memoR3 = new Knapsack(150, itemsR3);
+    Knapsack greedyR3 = new Knapsack(150, itemsR3);
+    memoR3.solve();
+    greedyR3.greedySolve();
+    System.out.println("More varied value, Memoization: " + memoR3);
+    System.out.println("More varied value, Greedy: " + greedyR3);
+    System.out.println();
+
+    //Both more varied
+    ItemGenerator r4 = new ItemGenerator(1, 100, 1, 100, 0, ItemGenerator.distribution.RAND);
+    Item[] itemsR4 = r4.generateItems(20);
+    Knapsack memoR4 = new Knapsack(150, itemsR4);
+    Knapsack greedyR4 = new Knapsack(150, itemsR4);
+    memoR4.solve();
+    greedyR4.greedySolve();
+    System.out.println("Both varied, Memoization: " + memoR4);
+    System.out.println("Both varied, Greedy: " + greedyR4);
+    System.out.println();
+
+    //Both more restricted
+    ItemGenerator r5 = new ItemGenerator(1, 20, 1, 20, 0, ItemGenerator.distribution.RAND);
+    Item[] itemsR5 = r5.generateItems(20);
+    Knapsack memoR5 = new Knapsack(150, itemsR5);
+    Knapsack greedyR5 = new Knapsack(150, itemsR5);
+    memoR5.solve();
+    greedyR5.greedySolve();
+    System.out.println("Both narrowed, Memoization: " + memoR5);
+    System.out.println("Both narrowed, Greedy: " + greedyR5);
+    System.out.println();
 }
 
+//run multiples tests on varied knapsack capacities, standardizing everything else
 public static void capacityTests()
 {
+    //150 capacity (I.E. control)
+    ItemGenerator r1 = new ItemGenerator(1, 50, 1, 50, 0, ItemGenerator.distribution.RAND);
+    Item[] itemsR1 = r1.generateItems(20);
+    Knapsack memoR1 = new Knapsack(150, itemsR1);
+    Knapsack greedyR1 = new Knapsack(150, itemsR1);
+    memoR1.solve();
+    greedyR1.greedySolve();
+    System.out.println("150 capacity, Memoization: " + memoR1);
+    System.out.println("150 capacity, Greedy: " + greedyR1);
+    System.out.println();
+    //Note: using the same list of items since the only change is in the Knapsack capacity
 
+    //50 capacity
+    Knapsack memoR2 = new Knapsack(50, itemsR1);
+    Knapsack greedyR2 = new Knapsack(50, itemsR1);
+    memoR2.solve();
+    greedyR2.greedySolve();
+    System.out.println("50 capacity, Memoization: " + memoR2);
+    System.out.println("50 capacity, Greedy: " + greedyR2);
+    System.out.println();
+
+    //300 capacity
+    Knapsack memoR3 = new Knapsack(300, itemsR1);
+    Knapsack greedyR3 = new Knapsack(300, itemsR1);
+    memoR3.solve();
+    greedyR3.greedySolve();
+    System.out.println("300 capacity, Memoization: " + memoR3);
+    System.out.println("300 capacity, Greedy: " + greedyR3);
+    System.out.println();
+
+    //500 capacity
+    Knapsack memoR4 = new Knapsack(500, itemsR1);
+    Knapsack greedyR4 = new Knapsack(500, itemsR1);
+    memoR4.solve();
+    greedyR4.greedySolve();
+    System.out.println("500 capacity, Memoization: " + memoR4);
+    System.out.println("500 capacity, Greedy: " + greedyR4);
+    System.out.println();
 }
 
+//run multiples tests on varied number of input items, standardizing everything else
 public static void numItemTests()
 {
+    //20 items (I.E. control)
+    ItemGenerator r1 = new ItemGenerator(1, 50, 1, 50, 0, ItemGenerator.distribution.RAND);
+    Item[] itemsR1 = r1.generateItems(20);
+    Knapsack memoR1 = new Knapsack(150, itemsR1);
+    Knapsack greedyR1 = new Knapsack(150, itemsR1);
+    memoR1.solve();
+    greedyR1.greedySolve();
+    System.out.println("20 items, Memoization: " + memoR1);
+    System.out.println("20 items, Greedy: " + greedyR1);
+    System.out.println();
+    //Note: same ItemGenerator can be used, since generation parameters are constant
 
+    //10 items
+    Item[] itemsR2 = r1.generateItems(10);
+    Knapsack memoR2 = new Knapsack(150, itemsR2);
+    Knapsack greedyR2 = new Knapsack(150, itemsR2);
+    memoR2.solve();
+    greedyR2.greedySolve();
+    System.out.println("10 items, Memoization: " + memoR2);
+    System.out.println("10 items, Greedy: " + greedyR2);
+    System.out.println();
+
+    //15 items
+    Item[] itemsR3 = r1.generateItems(15);
+    Knapsack memoR3 = new Knapsack(150, itemsR3);
+    Knapsack greedyR3 = new Knapsack(150, itemsR3);
+    memoR3.solve();
+    greedyR3.greedySolve();
+    System.out.println("15 items, Memoization: " + memoR3);
+    System.out.println("15 items, Greedy: " + greedyR3);
+    System.out.println();
+
+    //50 items
+    Item[] itemsR4 = r1.generateItems(50);
+    Knapsack memoR4 = new Knapsack(150, itemsR4);
+    Knapsack greedyR4 = new Knapsack(150, itemsR4);
+    memoR4.solve();
+    greedyR4.greedySolve();
+    System.out.println("50 items, Memoization: " + memoR4);
+    System.out.println("50 items, Greedy: " + greedyR4);
+    System.out.println();
+}
+
+//try to create consistently optimal and consistently suboptimal situations for greedy
+//avoid 'cheating' like making the capacity high enough to fit all items
+public static void testExtremes()
+{
+    //Ideal case for greedy
+    ItemGenerator r1 = new ItemGenerator(1, 50, 1, 50, -.9, ItemGenerator.distribution.RAND);
+    Item[] itemsR1 = r1.generateItems(10);
+    Knapsack memoR1 = new Knapsack(150, itemsR1);
+    Knapsack greedyR1 = new Knapsack(150, itemsR1);
+    memoR1.solve();
+    greedyR1.greedySolve();
+    System.out.println("Good case for greedy, Memoization: " + memoR1);
+    System.out.println("Good case for greedy, Greedy: " + greedyR1);
+    System.out.println();
+
+    //Bad case for greedy
+    ItemGenerator r2 = new ItemGenerator(1, 100, 1, 100, ItemGenerator.distribution.RAND, ItemGenerator.distribution.NORMAL);
+    Item[] itemsR2 = r2.generateItems(50);
+    Knapsack memoR2 = new Knapsack(250, itemsR2);
+    Knapsack greedyR2 = new Knapsack(250, itemsR2);
+    memoR2.solve();
+    greedyR2.greedySolve();
+    System.out.println("Bad case for greedy, Memoization: " + memoR2);
+    System.out.println("Bad case for greedy, Greedy: " + greedyR2);
+    System.out.println();
 }
 
 void main()
 {
-    distributionTests();
+    testExtremes();
 }
