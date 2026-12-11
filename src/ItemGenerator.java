@@ -119,8 +119,14 @@ public class ItemGenerator
         int[] vals = new int[num];
         Random rand = new Random();
 
-        for(int i = 0; i < num; i++) //multiply by a random double, use offsets to not go below minimum
-            vals[i] = (int)(((rand.nextInt(r - 1) + offset) * rand.nextDouble()) + 1);
+        for(int i = 0; i < num; i++) //multiply by a random double, use offset to not go below minimum
+        {
+            double val = rand.nextInt(r); //generate the value
+            val *= rand.nextDouble(); //reduce it by a random double
+            val = (int)val + offset; //add the minimum
+
+            vals[i] = (int)val;
+        }
 
         return vals;
     }
@@ -132,6 +138,7 @@ public class ItemGenerator
         Random rand = new Random();
         int r = valueMax - valueMin;
         int offset = valueMin;
+        int wr = weightMax - weightMin;
 
         if(corralation >= 0) //separate cases for positive and negative correlations
         {
@@ -142,8 +149,10 @@ public class ItemGenerator
                     vals[i] = rand.nextInt(r) + offset;
                 else //generate within a range of the existing value
                 {
-                    int min = Math.max(valueMin, weights[i] - (int)((double)r * (1 - corralation)));
-                    int max = Math.min(valueMax, weights[i] + (int)((double)r * (1 - corralation)));
+                    int scaledVal = (int)(((double)r * ((double)(weights[i] - weightMin)/wr)) + .01) + valueMin; //get matching value in value range
+
+                    int min = Math.max(valueMin, (scaledVal) - (int)((double)r * (1 - corralation)));
+                    int max = Math.min(valueMax, (scaledVal) + (int)((double)r * (1 - corralation)));
                     if(max == min)
                         max += 1;
                     vals[i] = rand.nextInt(max - min) + min;
@@ -159,8 +168,10 @@ public class ItemGenerator
                     vals[i] = rand.nextInt(r) + offset;
                 else
                 { //generate within range of the opposite of the existing value
-                    int min = Math.max(valueMin, ((r + offset) - weights[i]) - (int)((double)r * (1 + corralation)));
-                    int max = Math.min(valueMax, ((r + offset) - weights[i]) + (int)((double)r * (1 + corralation)));
+                    int scaledVal = (int)(((double)r * ((double)(weights[i] - weightMin)/wr)) + .01) + valueMin;
+
+                    int min = Math.max(valueMin, ((r + offset) - scaledVal) - (int)((double)r * (1 + corralation)));
+                    int max = Math.min(valueMax, ((r + offset) - scaledVal) + (int)((double)r * (1 + corralation)));
                     if(max == min)
                         max += 1;
                     vals[i] = rand.nextInt(max - min) + min;

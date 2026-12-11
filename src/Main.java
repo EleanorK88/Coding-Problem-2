@@ -405,7 +405,7 @@ public static void numItemTests()
 public static void testExtremes()
 {
     //Ideal case for greedy
-    ItemGenerator r1 = new ItemGenerator(1, 50, 1, 50, -.9, ItemGenerator.distribution.RAND);
+    ItemGenerator r1 = new ItemGenerator(1, 50, 1, 50, -.9, ItemGenerator.distribution.FLAT);
     Item[] itemsR1 = r1.generateItems(10);
     Knapsack memoR1 = new Knapsack(150, itemsR1);
     Knapsack greedyR1 = new Knapsack(150, itemsR1);
@@ -416,7 +416,7 @@ public static void testExtremes()
     System.out.println();
 
     //Bad case for greedy
-    ItemGenerator r2 = new ItemGenerator(1, 100, 1, 100, ItemGenerator.distribution.RAND, ItemGenerator.distribution.NORMAL);
+    ItemGenerator r2 = new ItemGenerator(1, 100, 1, 100, ItemGenerator.distribution.NORMAL, ItemGenerator.distribution.NORMAL);
     Item[] itemsR2 = r2.generateItems(50);
     Knapsack memoR2 = new Knapsack(250, itemsR2);
     Knapsack greedyR2 = new Knapsack(250, itemsR2);
@@ -425,6 +425,15 @@ public static void testExtremes()
     System.out.println("Bad case for greedy, Memoization: " + memoR2);
     System.out.println("Bad case for greedy, Greedy: " + greedyR2);
     System.out.println();
+}
+
+//helper method for verifying item generation
+public static void printItemList(Item[] items)
+{
+    for (int i = 0; i < items.length; i++)
+    {
+        System.out.print(("(" + items[i].getWeight() + ", " + items[i].getValue() + ") "));
+    }
 }
 
 void main()
